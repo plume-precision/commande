@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plume &amp; Precision — Correction professionnelle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="icon" type="image/png" href="logo_plume.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ── Reset & Base ─────────────────────────────── */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #FAF9F7;
+      --surface: #FFFFFF;
+      --text: #1A1A1A;
+      --text-mid: #555555;
+      --text-light: #888888;
+      --border: #E0DEDA;
+      --accent: #B0ACA6;
+      --success: #4A7C59;
+      --error: #A3403B;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'Inter', system-ui, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--sans);
+      font-weight: 300;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Typography ───────────────────────────────── */
+    h1,
+    h2,
+    h3 {
+      font-family: var(--serif);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin-bottom: 0.5em;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 400;
+    }
+
+    p {
+      max-width: 62ch;
+    }
+
+    a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* ── Layout ───────────────────────────────────── */
+    .container {
+      width: min(90%, 1100px);
+      margin-inline: auto;
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    /* ── Header ───────────────────────────────────── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 249, 247, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .logo {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    nav a {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--text-mid);
+      margin-left: 2rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    /* ── Hero ─────────────────────────────────────── */
+    .hero {
+      padding: 8rem 0 6rem;
+      text-align: center;
+    }
+
+    .hero p {
+      margin: 1.5rem auto 2.5rem;
+      color: var(--text-mid);
+      font-size: 1.05rem;
+      max-width: 50ch;
+    }
+
+    .hero .cta {
+      display: inline-block;
+      padding: 0.85rem 2.4rem;
+      border: 1px solid var(--text);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .hero .cta:hover {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .hero-sep {
+      width: 40px;
+      height: 1px;
+      background: var(--accent);
+      margin: 0 auto 1.5rem;
+    }
+
+    /* ── Services ──────────────────────────────────── */
+    #services h2 {
+      text-align: center;
+    }
+
+    .services-subtitle {
+      text-align: center;
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin-bottom: 3rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    .service-card .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-light);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.7rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .service-card h3 {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .service-card p {
+      color: var(--text-mid);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .service-card .price {
+      display: block;
+      margin-top: 1.5rem;
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    /* ── About ─────────────────────────────────────── */
+    #about {
+      border-top: 1px solid var(--border);
+    }
+
+    .about-inner {
+      max-width: 680px;
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .about-inner p {
+      color: var(--text-mid);
+      margin: 1rem auto 0;
+      font-size: 0.95rem;
+    }
+
+    /* ── Contact ───────────────────────────────────── */
+    #contact {
+      border-top: 1px solid var(--border);
+    }
+
+    #contact h2 {
+      text-align: center;
+    }
+
+    .contact-subtitle {
+      text-align: center;
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .form-wrapper {
+      max-width: 560px;
+      margin-inline: auto;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-mid);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--text);
+      transition: border-color 0.2s;
+      outline: none;
+      appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--text);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 0.9rem;
+      border: 1px solid var(--text);
+      background: var(--text);
+      color: var(--bg);
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-submit:hover {
+      opacity: 0.85;
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* ── Feedback Messages ─────────────────────────── */
+    .form-feedback {
+      text-align: center;
+      padding: 1rem;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .form-feedback.success {
+      display: block;
+      color: var(--success);
+      border: 1px solid var(--success);
+      background: rgba(74, 124, 89, 0.06);
+    }
+
+    .form-feedback.error {
+      display: block;
+      color: var(--error);
+      border: 1px solid var(--error);
+      background: rgba(163, 64, 59, 0.06);
+    }
+
+    /* ── Footer ────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 0;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+
+    /* ── Responsive ────────────────────────────────── */
+    @media (max-width: 600px) {
+      .hero {
+        padding: 5rem 0 4rem;
+      }
+
+      section {
+        padding: 3.5rem 0;
+      }
+
+      nav a {
+        margin-left: 1.2rem;
+        font-size: 0.8rem;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── Loading skeleton ──────────────────────────── */
+    .skeleton {
+      background: linear-gradient(90deg, var(--border) 25%, #eee 50%, var(--border) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 4px;
+    }
+
+    @keyframes shimmer {
+      to {
+        background-position: -200% 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ─── Header ──────────────────────────────────── -->
+  <header>
+    <div class="container">
+      <a href="#" class="logo">Plume &amp; Precision</a>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#about">A propos</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ─── Hero ────────────────────────────────────── -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-sep"></div>
+      <h1>Vos textes,<br>sublimés.</h1>
+      <p>Correction orthographique, relecture stylistique et vérification de sources. Un regard professionnel au service
+        de vos mots.</p>
+      <a href="#contact" class="cta">Demander un devis</a>
+    </div>
+  </section>
+
+  <!-- ─── Services ────────────────────────────────── -->
+  <section id="services">
+    <div class="container">
+      <h2>Services</h2>
+      <p class="services-subtitle">Des prestations adaptées à chaque besoin</p>
+      <div class="services-grid" id="services-grid">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── About ───────────────────────────────────── -->
+  <section id="about">
+    <div class="container">
+      <div class="about-inner">
+        <h2>A propos</h2>
+        <p>Correctrice indépendante, je mets mon exigence linguistique au service de vos projets éditoriaux, académiques
+          et professionnels. Chaque texte est traité avec rigueur et confidentialité.</p>
+        <p>Diplômée en lettres modernes, j'accompagne auteurs, entreprises et étudiants depuis plus de cinq ans.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Contact ─────────────────────────────────── -->
+  <section id="contact">
+    <div class="container">
+      <h2>Contact</h2>
+      <p class="contact-subtitle">Décrivez votre projet, je vous réponds sous 24 h</p>
+      <div class="form-wrapper">
+        <form id="contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">Nom</label>
+            <input type="text" id="name" name="name" required placeholder="Votre nom">
+          </div>
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" required placeholder="votre@email.com">
+          </div>
+          <div class="form-group">
+            <label for="service">Service souhaité</label>
+            <select id="service" name="service" required>
+              <option value="" disabled selected>Choisir un service</option>
+              <!-- Options filled by JS from services data -->
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required
+              placeholder="Décrivez votre projet, le type de document, le nombre de pages..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit" id="btn-submit">Envoyer la demande</button>
+        </form>
+        <div class="form-feedback" id="form-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Footer ──────────────────────────────────── -->
+  <footer>
+    <div class="container">
+      &copy; 2026 Plume &amp; Precision — Tous droits réservés
+    </div>
+  </footer>
+
+  <!-- ─── JavaScript ──────────────────────────────── -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* ══════════════════════════════════════════════
+         CONFIGURATION
+         - SHEET_ID : ID de ton Google Sheet (extrait de l'URL)
+         - APPS_SCRIPT_URL : URL de ton Web App Apps Script
+           (uniquement pour le formulaire de contact)
+      ══════════════════════════════════════════════ */
+      const SHEET_ID = '11E2wL9JHjJqACVGynrWwSlm3OtG3p-DRj0baZ1IXKPc';
+      const SHEET_GID = '0'; // gid de l'onglet Services
+      const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyijX_fksEZqMdSdyv5lknJDJcFcdlqsMix4C00RXQYERN27mLMdLjbnRvZ3kL9L-Kf/exec'; // ← Colle ici l'URL de ta Web App pour le formulaire
+
+      /* ── Mock Data (fallback si le Sheet est inaccessible) ── */
+      const MOCK_SERVICES = [
+        {
+          tag: 'Standard',
+          title: 'Correction orthographique & syntaxique',
+          description: 'Traque minutieuse des fautes d\'orthographe, de grammaire, de conjugaison et de ponctuation. Idéal pour tout document devant être irréprochable.',
+          price: 'Dès 0,012 € / mot'
+        },
+        {
+          tag: 'Premium',
+          title: 'Relecture critique & stylistique',
+          description: 'Au-delà de la correction : reformulations, fluidité, registre de langue et cohérence du propos. Pour les textes qui doivent convaincre.',
+          price: 'Dès 0,020 € / mot'
+        },
+        {
+          tag: 'Recherche',
+          title: 'Vérification de sources & fact-checking',
+          description: 'Contrôle rigoureux des citations, chiffres, noms propres et références bibliographiques. Indispensable pour les contenus éditoriaux et académiques.',
+          price: 'Sur devis'
+        }
+      ];
+
+      /* ── Render Services ───────────────────────── */
+      const grid = document.getElementById('services-grid');
+      const select = document.getElementById('service');
+
+      function renderServices(services) {
+        grid.innerHTML = '';
+        select.innerHTML = '<option value="" disabled selected>Choisir un service</option>';
+
+        services.forEach(s => {
+          const card = document.createElement('article');
+          card.className = 'service-card';
+          card.innerHTML = `
+            <span class="tag">${escapeHTML(s.tag)}</span>
+            <h3>${escapeHTML(s.title)}</h3>
+            <p>${escapeHTML(s.description)}</p>
+            <span class="price">${escapeHTML(s.price)}</span>
+          `;
+          grid.appendChild(card);
+
+          const opt = document.createElement('option');
+          opt.value = s.title;
+          opt.textContent = s.title;
+          select.appendChild(opt);
+        });
+      }
+
+      function escapeHTML(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      /* ── Parse CSV text into array of objects ──── */
+      function parseCSV(text) {
+        const lines = text.split('\n').filter(l => l.trim());
+        if (lines.length < 2) return [];
+
+        // Parse CSV line handling quoted fields
+        function parseLine(line) {
+          const result = [];
+          let current = '';
+          let inQuotes = false;
+          for (let i = 0; i < line.length; i++) {
+            const ch = line[i];
+            if (ch === '"') {
+              if (inQuotes && line[i + 1] === '"') {
+                current += '"';
+                i++;
+              } else {
+                inQuotes = !inQuotes;
+              }
+            } else if (ch === ',' && !inQuotes) {
+              result.push(current.trim());
+              current = '';
+            } else {
+              current += ch;
+            }
+          }
+          result.push(current.trim());
+          return result;
+        }
+
+        const headers = parseLine(lines[0]);
+        const services = [];
+
+        for (let i = 1; i < lines.length; i++) {
+          const cols = parseLine(lines[i]);
+          if (!cols[0] && !cols[1]) continue;
+          const obj = {};
+          headers.forEach((h, idx) => {
+            obj[h.toLowerCase()] = cols[idx] || '';
+          });
+          services.push(obj);
+        }
+        return services;
+      }
+
+      /* ── Fetch Services from Google Sheet (CSV) ── */
+      async function loadServices() {
+        // Show skeleton loaders
+        grid.innerHTML = Array(3).fill(
+          '<article class="service-card"><div class="skeleton" style="height:16px;width:60px;margin-bottom:1.2rem"></div><div class="skeleton" style="height:22px;width:80%;margin-bottom:0.8rem"></div><div class="skeleton" style="height:14px;width:100%;margin-bottom:0.4rem"></div><div class="skeleton" style="height:14px;width:90%"></div></article>'
+        ).join('');
+
+        try {
+          const csvUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${SHEET_GID}`;
+          const res = await fetch(csvUrl);
+          if (!res.ok) throw new Error('Sheet inaccessible');
+          const text = await res.text();
+          const services = parseCSV(text);
+          if (services.length) {
+            renderServices(services);
+          } else {
+            renderServices(MOCK_SERVICES);
+          }
+        } catch {
+          renderServices(MOCK_SERVICES);
+        }
+      }
+
+      loadServices();
+
+      /* ── Form Handling ─────────────────────────── */
+      const form = document.getElementById('contact-form');
+      const btn = document.getElementById('btn-submit');
+      const feedback = document.getElementById('form-feedback');
+
+      function showFeedback(type, msg) {
+        feedback.className = 'form-feedback ' + type;
+        feedback.textContent = msg;
+      }
+
+      function validateEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        feedback.className = 'form-feedback';
+        feedback.textContent = '';
+
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const service = form.service.value;
+        const message = form.message.value.trim();
+
+        // Validation
+        if (!name || !email || !service || !message) {
+          showFeedback('error', 'Veuillez remplir tous les champs.');
+          return;
+        }
+        if (!validateEmail(email)) {
+          showFeedback('error', 'Veuillez entrer une adresse e-mail valide.');
+          return;
+        }
+
+        // If no API URL configured, simulate success
+        if (!APPS_SCRIPT_URL) {
+          btn.disabled = true;
+          btn.textContent = 'Envoi en cours...';
+          await new Promise(r => setTimeout(r, 800));
+          showFeedback('success', 'Message envoyé avec succès ! (mode prototype)');
+          form.reset();
+          btn.disabled = false;
+          btn.textContent = 'Envoyer la demande';
+          return;
+        }
+
+        // Submit to Google Apps Script via GET (évite les problèmes CORS/redirect)
+        btn.disabled = true;
+        btn.textContent = 'Envoi en cours...';
+
+        try {
+          const params = new URLSearchParams({
+            action: 'submitContact',
+            name,
+            email,
+            service,
+            message
+          });
+          const res = await fetch(`${APPS_SCRIPT_URL}?${params.toString()}`);
+          const data = await res.json();
+          if (data.success) {
+            showFeedback('success', 'Message envoyé avec succès ! Je vous réponds sous 24 h.');
+            form.reset();
+          } else {
+            showFeedback('error', data.error || 'Une erreur est survenue. Veuillez réessayer.');
+          }
+        } catch (err) {
+          console.error("Erreur lors de l'envoi :", err);
+          showFeedback('error', 'Erreur réseau. Vérifiez votre connexion et réessayez. (Regardez la console pour plus de détails)');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Envoyer la demande';
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>
